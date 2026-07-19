@@ -50,17 +50,17 @@ export default function SharingScreen() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       // Load comments
-      const storedComments = localStorage.getItem("lifecycle_passport_comments");
+      const storedComments = localStorage.getItem("greencycle_passport_comments");
       if (storedComments) {
         setComments(JSON.parse(storedComments));
       } else {
         const emptyComments = { drill: [], books: [], bicycle: [] };
         setComments(emptyComments);
-        localStorage.setItem("lifecycle_passport_comments", JSON.stringify(emptyComments));
+        localStorage.setItem("greencycle_passport_comments", JSON.stringify(emptyComments));
       }
 
       // Load posts
-      const storedPosts = localStorage.getItem("lifecycle_passport_posts");
+      const storedPosts = localStorage.getItem("greencycle_passport_posts");
       if (storedPosts) {
         setPosts(JSON.parse(storedPosts));
       } else {
@@ -172,7 +172,7 @@ export default function SharingScreen() {
     };
     
     setComments(updatedComments);
-    localStorage.setItem("lifecycle_passport_comments", JSON.stringify(updatedComments));
+    localStorage.setItem("greencycle_passport_comments", JSON.stringify(updatedComments));
 
     setInputComments(prev => ({
       ...prev,
@@ -204,7 +204,7 @@ export default function SharingScreen() {
     // Update posts state and LocalStorage
     const updatedPosts = [newPost, ...posts];
     setPosts(updatedPosts);
-    localStorage.setItem("lifecycle_passport_posts", JSON.stringify(updatedPosts));
+    localStorage.setItem("greencycle_passport_posts", JSON.stringify(updatedPosts));
 
     // Initialize empty comment board for the new post
     const updatedComments = {
@@ -212,7 +212,7 @@ export default function SharingScreen() {
       [newPost.id]: []
     };
     setComments(updatedComments);
-    localStorage.setItem("lifecycle_passport_comments", JSON.stringify(updatedComments));
+    localStorage.setItem("greencycle_passport_comments", JSON.stringify(updatedComments));
 
     // Reset Form
     setPostTitle("");

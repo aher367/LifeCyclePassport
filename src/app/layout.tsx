@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LifeCycle Passport - 家庭循環資產履歷與 ESG 減碳管家",
+  title: "Green Cycle Passport - 家庭循環資產履歷與 ESG 減碳管家",
   description: "為家庭打造一個主動式的家庭循環資產庫，延長物品生命週期，減少碳排放並落實永續生活。",
 };
 

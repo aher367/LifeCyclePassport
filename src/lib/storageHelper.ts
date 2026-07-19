@@ -19,12 +19,12 @@ export interface TimelineEvent {
   carbonSavingContrib: number; // in kg CO2
 }
 
-const ITEMS_KEY = "lifecycle_passport_items";
-const EVENTS_KEY = "lifecycle_passport_events";
-const COMMENTS_KEY = "lifecycle_passport_comments";
-const CHATS_KEY = "lifecycle_passport_chats";
-const POSTS_KEY = "lifecycle_passport_posts";
-const NOTIFICATIONS_KEY = "lifecycle_passport_notifications";
+const ITEMS_KEY = "greencycle_passport_items";
+const EVENTS_KEY = "greencycle_passport_events";
+const COMMENTS_KEY = "greencycle_passport_comments";
+const CHATS_KEY = "greencycle_passport_chats";
+const POSTS_KEY = "greencycle_passport_posts";
+const NOTIFICATIONS_KEY = "greencycle_passport_notifications";
 
 export const getItems = (): ItemPassport[] => {
   if (typeof window === "undefined") return [];

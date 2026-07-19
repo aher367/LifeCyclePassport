@@ -65,7 +65,7 @@ export default function HomeDashboard() {
       storage.clearAllData();
       loadStats();
       if (typeof window !== "undefined") {
-        window.dispatchEvent(new Event("lifecycle_notifications_updated"));
+        window.dispatchEvent(new Event("greencycle_notifications_updated"));
       }
       showToast("所有本地資料已重置清除", "info");
     }
@@ -75,7 +75,7 @@ export default function HomeDashboard() {
     storage.loadMockData();
     loadStats();
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new Event("lifecycle_notifications_updated"));
+      window.dispatchEvent(new Event("greencycle_notifications_updated"));
     }
     showToast("成功載入展示測試資料！", "success");
   };
@@ -110,7 +110,7 @@ export default function HomeDashboard() {
               <Leaf className="w-4.5 h-4.5 text-white" />
             </div>
             <div>
-              <span className="font-bold text-xs text-stone-850">LifeCycle Passport</span>
+              <span className="font-bold text-xs text-stone-850">Green Cycle Passport</span>
               <p className="text-[7px] text-stone-400 font-bold uppercase tracking-wider">家庭減碳履歷</p>
             </div>
           </div>

@@ -552,7 +552,7 @@ export default function PassportDetails() {
             <div className="bg-white border border-stone-200/80 p-6 rounded-2xl space-y-6 shadow-sm">
               <div className="flex justify-between items-center">
                 <h2 className="text-base font-bold text-stone-800 flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-[#3D694F]" /> LifeCycle 生命時間軸
+                  <Clock className="w-5 h-5 text-[#3D694F]" /> Green Cycle 生命時間軸
                 </h2>
                 
                 {!isArchived && (

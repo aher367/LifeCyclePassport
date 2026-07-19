@@ -10,7 +10,7 @@ function NotificationCenter() {
   const [notifications, setNotifications] = useState<any[]>([]);
 
   const loadNotifications = () => {
-    const stored = localStorage.getItem("lifecycle_passport_notifications");
+    const stored = localStorage.getItem("greencycle_passport_notifications");
     if (stored) {
       setNotifications(JSON.parse(stored));
     } else {
@@ -25,11 +25,11 @@ function NotificationCenter() {
       loadNotifications();
     };
     window.addEventListener("storage", handleStorageChange);
-    window.addEventListener("lifecycle_notifications_updated", handleStorageChange);
+    window.addEventListener("greencycle_notifications_updated", handleStorageChange);
     
     return () => {
       window.removeEventListener("storage", handleStorageChange);
-      window.removeEventListener("lifecycle_notifications_updated", handleStorageChange);
+      window.removeEventListener("greencycle_notifications_updated", handleStorageChange);
     };
   }, []);
 
@@ -38,13 +38,13 @@ function NotificationCenter() {
   const handleMarkAsRead = (id: string) => {
     const updated = notifications.map(n => n.id === id ? { ...n, read: true } : n);
     setNotifications(updated);
-    localStorage.setItem("lifecycle_passport_notifications", JSON.stringify(updated));
+    localStorage.setItem("greencycle_passport_notifications", JSON.stringify(updated));
   };
 
   const handleClearAll = () => {
     const updated = notifications.map(n => ({ ...n, read: true }));
     setNotifications(updated);
-    localStorage.setItem("lifecycle_passport_notifications", JSON.stringify(updated));
+    localStorage.setItem("greencycle_passport_notifications", JSON.stringify(updated));
   };
 
   return (
@@ -156,7 +156,7 @@ export default function Navigation({
                 <Leaf className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h1 className="text-sm font-bold text-stone-850">LifeCycle Passport</h1>
+                <h1 className="text-sm font-bold text-stone-850">Green Cycle Passport</h1>
                 <p className="text-[9px] text-stone-400 font-bold uppercase tracking-wider">ESG 減碳管家</p>
               </div>
             </Link>

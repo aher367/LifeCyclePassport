@@ -35,7 +35,7 @@ export default function ChatScreen() {
   // Initialize and load persistent chats from LocalStorage
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("lifecycle_passport_chats");
+      const stored = localStorage.getItem("greencycle_passport_chats");
       let currentChats = stored ? JSON.parse(stored) : {};
       setChatHistories(currentChats);
     }
@@ -57,13 +57,13 @@ export default function ChatScreen() {
             };
           }
 
-          const stored = localStorage.getItem("lifecycle_passport_chats");
+          const stored = localStorage.getItem("greencycle_passport_chats");
           let currentChats = stored ? JSON.parse(stored) : {};
 
           // If conversation doesn't exist, initialize a new thread (blank/empty as requested)
           if (!currentChats[partnerParam]) {
             currentChats[partnerParam] = [];
-            localStorage.setItem("lifecycle_passport_chats", JSON.stringify(currentChats));
+            localStorage.setItem("greencycle_passport_chats", JSON.stringify(currentChats));
             setChatHistories(currentChats);
           }
           setActivePartner(partnerParam);
@@ -93,7 +93,7 @@ export default function ChatScreen() {
 
   const saveChats = (newHistories: Record<string, Message[]>) => {
     setChatHistories(newHistories);
-    localStorage.setItem("lifecycle_passport_chats", JSON.stringify(newHistories));
+    localStorage.setItem("greencycle_passport_chats", JSON.stringify(newHistories));
   };
 
   // Send Message
@@ -137,7 +137,7 @@ export default function ChatScreen() {
         timestamp: Date.now()
       };
 
-      const currentStored = localStorage.getItem("lifecycle_passport_chats");
+      const currentStored = localStorage.getItem("greencycle_passport_chats");
       const currentHistories = currentStored ? JSON.parse(currentStored) : updated;
       const finalUpdated = {
         ...currentHistories,
