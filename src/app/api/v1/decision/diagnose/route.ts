@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { REPAIR_DATABASE } from "@/lib/repairDatabase";
+import { getOfflineDiagnose } from "@/lib/diagnoseHelper";
 
 export async function POST(req: Request) {
   try {
@@ -20,9 +21,14 @@ export async function POST(req: Request) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey || apiKey === "YOUR_GEMINI_API_KEY_HERE") {
       console.warn("Gemini API key is not configured, returning mock diagnose fallback.");
-      return NextResponse.json(
-        getOfflineDiagnose(name, category, description, savingPotential, staticRepair)
-      );
+      const offline = getOfflineDiagnose(name, category, description, savingPotential);
+      return NextResponse.json({
+        diagnosis: offline.diagnosis,
+        saving_message: offline.savingMessage,
+        saving_potential: savingPotential,
+        video_url: staticRepair.video_url,
+        stores: staticRepair.stores,
+      });
     }
 
     const prompt = `You are an expert repair technician and environmental educator.
@@ -61,17 +67,27 @@ JSON Response (no markdown, just JSON):`;
     if (!response.ok) {
       const errText = await response.text();
       console.error("Gemini API Diagnose error:", errText);
-      return NextResponse.json(
-        getOfflineDiagnose(name, category, description, savingPotential, staticRepair)
-      );
+      const offline = getOfflineDiagnose(name, category, description, savingPotential);
+      return NextResponse.json({
+        diagnosis: offline.diagnosis,
+        saving_message: offline.savingMessage,
+        saving_potential: savingPotential,
+        video_url: staticRepair.video_url,
+        stores: staticRepair.stores,
+      });
     }
 
     const resData = await response.json();
     const jsonText = resData.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!jsonText) {
-      return NextResponse.json(
-        getOfflineDiagnose(name, category, description, savingPotential, staticRepair)
-      );
+      const offline = getOfflineDiagnose(name, category, description, savingPotential);
+      return NextResponse.json({
+        diagnosis: offline.diagnosis,
+        saving_message: offline.savingMessage,
+        saving_potential: savingPotential,
+        video_url: staticRepair.video_url,
+        stores: staticRepair.stores,
+      });
     }
 
     const data = JSON.parse(jsonText.trim());
@@ -86,33 +102,4 @@ JSON Response (no markdown, just JSON):`;
     console.error("Diagnose Route Error:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
-}
-
-function getOfflineDiagnose(
-  name: string,
-  category: string,
-  description: string,
-  savingPotential: number,
-  staticRepair: typeof REPAIR_DATABASE[keyof typeof REPAIR_DATABASE]
-) {
-  let diagnosis = `${name} 回報小故障：${description || "無詳細描述"}。建議檢查電源與基礎結構，或是清潔保養主要運作部件。`;
-  
-  if (category === "家電" || category === "3C") {
-    diagnosis = `針對 ${name} 回報的吸力/運作異常，有 80% 的機率是濾網阻塞或吸頭卡入毛髮。請拆下濾網清洗並用小刀清理刷頭毛髮。`;
-  } else if (category === "家具") {
-    diagnosis = `針對 ${name} 的外觀或結構小故障，一般可使用專用貼皮翻新或局部上漆上油修補，能有效阻止家具受損擴大。`;
-  } else if (category === "交通工具") {
-    diagnosis = `針對 ${name} 的騎乘或操作不順，建議檢查傳動鏈條是否缺油或輪胎胎壓不足，這常是異音與阻力增加的主因。`;
-  }
-
-  const equivalentTrees = Math.max(1, Math.round(savingPotential / 10));
-  const saving_message = `太棒了！您的保養與維修行動將避免提早汰換 ${name}，為地球成功減少了約 ${savingPotential} kg CO2 的碳排放！這相當於幫地球種了 ${equivalentTrees} 棵樹！`;
-
-  return {
-    diagnosis,
-    saving_message,
-    saving_potential: savingPotential,
-    video_url: staticRepair.video_url,
-    stores: staticRepair.stores,
-  };
 }

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import * as storage from "@/lib/storageHelper";
 import { REPAIR_DATABASE } from "@/lib/repairDatabase";
+import { getOfflineDiagnose } from "@/lib/diagnoseHelper";
 import Navigation from "@/components/Navigation";
 
 export default function PassportDetails() {
@@ -166,21 +167,11 @@ export default function PassportDetails() {
       const carbonSaved = parseFloat((item.estimatedCarbonFootprint * 0.2).toFixed(1));
       const staticRepair = REPAIR_DATABASE[item.category] || REPAIR_DATABASE["其他"];
       
-      let diagnosis = `${item.name} 回報小故障：${issueDescription || "無詳細描述"}。建議檢查電源與基礎結構，或是清潔保養主要運作部件。`;
-      if (item.category === "家電" || item.category === "3C") {
-        diagnosis = `針對 ${item.name} 回報的吸力/運作異常，有 80% 的機率是濾網阻塞或吸頭卡入毛髮。請拆下濾網清洗並用小刀清理刷頭毛髮。`;
-      } else if (item.category === "家具") {
-        diagnosis = `針對 ${item.name} 的外觀或結構小故障，一般可使用專用貼皮翻新或局部上漆上油修補，能有效阻止家具受損擴大。`;
-      } else if (item.category === "交通工具") {
-        diagnosis = `針對 ${item.name} 的騎乘或操作不順，建議檢查傳動鏈條是否缺油或輪胎胎壓不足，這常是異音與阻力增加的主因。`;
-      }
-
-      const equivalentTrees = Math.max(1, Math.round(carbonSaved / 10));
-      const saving_message = `太棒了！您的保養與維修行動將避免提早汰換 ${item.name}，為地球成功減少了約 ${carbonSaved} kg CO₂ 的碳排放！這相當於幫地球種了 ${equivalentTrees} 棵樹！`;
+      const offline = getOfflineDiagnose(item.name, item.category, issueDescription, carbonSaved);
 
       setAiDiagnosis({
-        diagnosis,
-        saving_message,
+        diagnosis: offline.diagnosis,
+        saving_message: offline.savingMessage,
         saving_potential: carbonSaved,
         video_url: staticRepair.video_url,
         stores: staticRepair.stores
